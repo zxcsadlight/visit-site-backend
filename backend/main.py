@@ -3,28 +3,32 @@ import html
 import httpx
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field, EmailStr
+from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 
+# Загружаем переменные окружения (локально из .env, на Render из настроек)
 load_dotenv()
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
 
 if not BOT_TOKEN or not CHAT_ID:
-    raise RuntimeError("BOT_TOKEN и CHAT_ID должны быть заданы в .env")
+    raise RuntimeError("BOT_TOKEN и CHAT_ID должны быть заданы в .env или переменных окружения")
 
 app = FastAPI(title="Portfolio Contact API")
 
 # CORS: разрешаем запросы с GitHub Pages и локально
+# ВАЖНО: замените username на ваш реальный никнейм GitHub!
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://username.github.io",   # ← замените на ваш домен GitHub Pages
-        "http://localhost:5500",        # Live Server в VS Code
+        "https://zxcsadlight.github.io",  # Ваш GitHub Pages (судя по ссылке из скриншота)
+        "http://localhost:5500",          # Live Server в VS Code
         "http://127.0.0.1:5500",
+        "http://localhost:3000",          # На всякий случай
+        "*"                               # Убираем эту строку, когда всё заработает (для безопасности)
     ],
-    allow_methods=["POST"],
+    allow_methods=["POST", "GET", "OPTIONS"],
     allow_headers=["*"],
 )
 
@@ -53,18 +57,25 @@ async def contact(form: ContactForm):
     }
 
     try:
-        async with httpx.AsyncClient(timeout=10) as client:
+        # Таймаут увеличен до 15 секунд на случай медленного соединения
+        async with httpx.AsyncClient(timeout=15) as client:
             resp = await client.post(url, json=payload)
             resp.raise_for_status()
     except httpx.HTTPStatusError as e:
-        # Логируем тело ответа Telegram — там обычно понятная причина
-        print("Telegram error:", e.response.text)
+        print("Telegram error:", e.response.text)  # Логи для отладки
         raise HTTPException(status_code=502, detail="Ошибка при отправке в Telegram")
-    except httpx.RequestError:
+    except httpx.RequestError as e:
+        print("Telegram network error:", str(e))   # Логи для отладки
         raise HTTPException(status_code=503, detail="Telegram недоступен")
 
     return {"ok": True, "message": "Сообщение отправлено"}
 
 @app.get("/")
 async def root():
-    return {"status": "ok"}
+    return {"status": "ok", "message": "Backend is running!"}
+
+# Блок для локального запуска (на Render он игнорируется, так как там используется команда uvicorn)
+if __name__ == "__main__":
+    import uvicorn
+    port = int(os.getenv("PORT", 8000))
+    uvicorn.run("main:app", host="0.0.0.0", port=port, reload=True)
