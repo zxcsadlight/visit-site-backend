@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Иван Иванов — Портфолио</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ХЕДЕР / ГЕРОЙ -->
+  <header class="hero">
+    <div class="container">
+      <img src="https://via.placeholder.com/150" alt="Аватар" class="avatar">
+      <h1>Иван Иванов</h1>
+      <p class="tagline">Python-разработчик · Веб-бэкенд · Telegram-боты</p>
+      <a href="#contact" class="btn">Написать мне</a>
+    </div>
+  </header>
+
+  <!-- НАВЫКИ -->
+  <section class="section" id="skills">
+    <div class="container">
+      <h2>Навыки</h2>
+      <ul class="skills-list">
+        <li>Python</li>
+        <li>FastAPI / Flask</li>
+        <li>HTML / CSS / JS</li>
+        <li>Telegram Bot API</li>
+        <li>Git / GitHub</li>
+        <li>Docker (базово)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ПРОЕКТЫ -->
+  <section class="section" id="projects">
+    <div class="container">
+      <h2>Проекты</h2>
+      <div class="projects-grid">
+        <article class="card">
+          <h3>Telegram-бот для заметок</h3>
+          <p>Бот на aiogram с сохранением заметок в SQLite и напоминаниями.</p>
+          <a href="#" target="_blank">Смотреть на GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>API для учёта расходов</h3>
+          <p>REST API на FastAPI с JWT-авторизацией и PostgreSQL.</p>
+          <a href="#" target="_blank">Смотреть на GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>Парсер вакансий</h3>
+          <p>Скрипт на Python + BeautifulSoup, собирает вакансии и шлёт в Telegram.</p>
+          <a href="#" target="_blank">Смотреть на GitHub →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ + ФОРМА -->
+  <section class="section" id="contact">
+    <div class="container">
+      <h2>Напишите мне</h2>
+      <p class="contact-sub">Форма отправит сообщение прямо в мой Telegram.</p>
+
+      <form id="contact-form" class="contact-form">
+        <label>
+          Ваше имя
+          <input type="text" name="name" required placeholder="Как к вам обращаться?">
+        </label>
+        <label>
+          Email или Telegram
+          <input type="text" name="contact" required placeholder="@username или email">
+        </label>
+        <label>
+          Сообщение
+          <textarea name="message" rows="5" required placeholder="Расскажите о задаче..."></textarea>
+        </label>
+        <button type="submit" class="btn">Отправить</button>
+        <p id="form-status" class="form-status"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Иван Иванов · <a href="https://github.com/username">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
