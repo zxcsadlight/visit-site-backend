@@ -74,7 +74,7 @@ async def contact(form: ContactForm):
 async def root():
     return {"status": "ok", "message": "Backend is running!"}
 
-# Блок для локального запуска (на Render он игнорируется, так как там используется команда uvicorn)
+
 if __name__ == "__main__":
     import uvicorn
     port = int(os.getenv("PORT", 8000))
